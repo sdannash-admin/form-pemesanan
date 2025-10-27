@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout SD Islam An Nash</title>
+  <style>
+    body{font-family:system-ui,Segoe UI,Roboto,Arial;max-width:720px;margin:40px auto;padding:16px;background:#f9fafb;color:#333}
+    h1{text-align:center;margin-bottom:20px;}
+    .card{background:#fff;padding:20px;border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,.1);}
+    label{display:block;margin-top:14px;font-weight:500;}
+    input,select,textarea{width:100%;padding:10px;margin-top:6px;border:1px solid #ccc;border-radius:8px;}
+    .total{margin-top:16px;font-weight:700;font-size:1.2rem;}
+    .btn{margin-top:18px;background:#2563eb;color:#fff;border:none;padding:12px 20px;border-radius:10px;cursor:pointer;}
+    .btn:hover{background:#1e40af;}
+    #instructions{display:none;margin-top:20px;background:#e0f2fe;padding:14px;border-radius:8px;}
+    footer{text-align:center;margin-top:30px;font-size:.9rem;color:#666;}
+  </style>
+</head>
+<body>
+  <h1>Checkout Pemesanan — SD Islam An Nash</h1>
+  <div class="card">
+    <form id="checkoutForm" onsubmit="return showInstructions(event)">
+      <label>Nama Lengkap
+        <input type="text" id="name" required>
+      </label>
+      <label>Nomor WhatsApp
+        <input type="text" id="phone" required>
+      </label>
+      <label>Alamat Lengkap
+        <textarea id="address" rows="2" required></textarea>
+      </label>
+      <label>Pilih Produk
+        <select id="product" onchange="updateTotal()">
+          <option value="" data-price="0">-- Pilih Produk --</option>
+          <option value="Seragam" data-price="120000">Seragam SD — Rp120.000</option>
+          <option value="Buku" data-price="250000">Buku Paket — Rp250.000</option>
+          <option value="Tas" data-price="180000">Tas Sekolah — Rp180.000</option>
+        </select>
+      </label>
+      <label>Jumlah
+        <input type="number" id="qty" value="1" min="1" onchange="updateTotal()">
+      </label>
+      <div class="total">Total: <span id="totalLabel">Rp0</span></div>
+      <button class="btn" type="submit">Lanjutkan Pembayaran</button>
+    </form>
+
+    <div id="instructions">
+      <h3>Instruksi Pembayaran</h3>
+      <p>Silakan transfer ke rekening berikut:</p>
+      <ul>
+        <li>BSI: <b>7888644479</b> a.n. <b>SD Islam An Nash</b></li>
+      </ul>
+      <p>Setelah transfer, kirim bukti ke WhatsApp <b>083899708072</b>.</p>
+      <p>Pesanan akan kami proses dalam 1–2 hari kerja.</p>
+    </div>
+  </div>
+
+  <footer>© 2025 SD Islam An Nash — Halaman Checkout</footer>
+
+  <script>
+    function formatIDR(n){return 'Rp'+n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+    function updateTotal(){
+      const sel=document.getElementById('product')
+      const price=Number(sel.selectedOptions[0].dataset.price||0)
+      const qty=Number(document.getElementById('qty').value||1)
+      const total=price*qty
+      document.getElementById('totalLabel').textContent=formatIDR(total)
+    }
+    function showInstructions(e){
+      e.preventDefault()
+      updateTotal()
+      document.getElementById('instructions').style.display='block'
+      alert('Pesanan dicatat. Silakan lanjutkan pembayaran sesuai instruksi.')
+      return false
+    }
+    updateTotal()
+  </script>
+</body>
+</html>
